@@ -7,6 +7,4 @@ import com.ossiel.commons.service.CrudService;
 public interface HuespedService extends CrudService<HuespedRequest, HuespedResponse> {
 
     HuespedResponse obtenerHuespedPorIdSinEstado(Long id);
-
-    void actualizarTipoDocumentoDelHuesped(Long idMedico, Long idDespinibilidad);
 }
