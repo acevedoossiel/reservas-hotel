@@ -3,6 +3,7 @@ package com.alejandro.habitaciones.service;
 import com.alejandro.habitaciones.entity.Habitacion;
 import com.alejandro.habitaciones.mapper.HabitacionMapper;
 import com.alejandro.habitaciones.repository.HabitacionRepository;
+import com.ossiel.commons.clients.ReservaClient;
 import com.ossiel.commons.dto.habitaciones.HabitacionRequest;
 import com.ossiel.commons.dto.habitaciones.HabitacionResponse;
 import com.ossiel.commons.enums.EstadoHabitacion;
@@ -24,7 +25,10 @@ import java.util.List;
 public class HabitacionServiceImpl implements HabitacionService {
 
     private final HabitacionRepository habitacionRepository;
+    private final ReservaClient reservaClient;
     private final HabitacionMapper habitacionMapper;
+
+
 
     @Override
     @Transactional(readOnly = true)
