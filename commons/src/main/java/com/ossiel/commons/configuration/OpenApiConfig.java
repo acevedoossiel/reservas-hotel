@@ -9,9 +9,9 @@ public class OpenApiConfig {
     @Bean
     public OpenAPI openAPI() {
         return new OpenAPI().info(new Info()
-                .title("API de Medicos")
+                .title("API de Reservas")
                 .version("1.0.0")
-                .description("API para la gestion del personal medico")
+                .description("API para la gestion de reservas")
         );
     }
 
