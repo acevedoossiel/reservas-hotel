@@ -30,7 +30,6 @@ public record HuespedRequest(
 
 
 
-
         @Schema(description = "Identificador del tipo de documento asociada al huésped",
                 example = "3", minimum = "1")
         @NotNull(message = "El id del tipo de documento es requerido")

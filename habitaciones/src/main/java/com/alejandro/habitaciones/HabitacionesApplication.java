@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.alejandro.habitaciones", "com.alejandro.commons"})
 @EnableFeignClients(basePackages = "com.ossiel.commons.clients")
 public class HabitacionesApplication {
 

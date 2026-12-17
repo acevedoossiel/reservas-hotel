@@ -13,6 +13,9 @@ public record HuespedResponse(
         @Schema(description = "Nombre del huésped", example = "Alejandro")
         String nombre,
 
+        @Schema(description = "Apellido del huésped", example = "Mejia")
+        String apellido,
+
         @Schema(description = "Correo electrónico del huésped", example = "alejandro.mejia@example.com")
         String email,
 

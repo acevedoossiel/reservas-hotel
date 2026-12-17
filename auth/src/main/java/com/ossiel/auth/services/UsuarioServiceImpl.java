@@ -13,9 +13,12 @@ import com.ossiel.auth.repositories.RolRepository;
 import com.ossiel.auth.repositories.UsuarioRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -78,6 +81,22 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public void eliminar(String username) {
         log.info("Eliminando usuario {}", username);
+
+
+        // Obtener el usuario autenticado
+        String usuarioAutenticado = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        // Validar que el usuario no pueda eliminarse a sí mismo
+        if (usuarioAutenticado.equalsIgnoreCase(username)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "No puedes eliminar tu propio usuario"
+            );
+        }
+
         Usuario usuario = buscarPorUsername(username);
         usuarioRepository.delete(usuario);
     }

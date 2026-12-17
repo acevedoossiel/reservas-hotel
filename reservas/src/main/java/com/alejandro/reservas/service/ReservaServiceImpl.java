@@ -105,8 +105,8 @@ public class ReservaServiceImpl implements ReservaService{
         return reservaRepository.findByEstadoRegistro(EstadoRegistro.ACTIVO).stream()
                 .map(reserva -> reservaMapper.entidadAResponse(
                         reserva,
-                        obtenerHuespedSinEstado(reserva.getIdHuesped()),
-                        obtenerHabitacionSinEstado(reserva.getIdHabitacion())
+                        huespedClient.obtenerHuespedActivoPorId(reserva.getIdHuesped()),
+                        habitacionClient.obtenerHabitacionActivaPorId(reserva.getIdHabitacion())
                 )).toList();
     }
 

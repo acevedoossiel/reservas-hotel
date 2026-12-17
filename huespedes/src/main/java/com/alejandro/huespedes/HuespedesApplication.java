@@ -6,7 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.alejandro.huespedes", "com.alejandro.commons"})
 @EnableFeignClients(clients = ReservaClient.class)
 public class HuespedesApplication {
 

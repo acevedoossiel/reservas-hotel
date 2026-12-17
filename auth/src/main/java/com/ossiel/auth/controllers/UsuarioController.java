@@ -38,6 +38,7 @@ public class UsuarioController {
 
     @DeleteMapping("/{username}")
     public ResponseEntity<Void> eliminar(@PathVariable String username) {
+
         usuarioService.eliminar(username);
         // 204 No Content: se eliminó y no hay nada que devolver
         return ResponseEntity.noContent().build();
